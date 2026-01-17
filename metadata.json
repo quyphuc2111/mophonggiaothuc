@@ -1,0 +1,5 @@
+{
+  "name": "UDP Multicast Architecture Visualizer",
+  "description": "An interactive, high-fidelity flowchart demonstrating the architecture of a Teacher-to-Students UDP Multicast communication system (239.0.0.1:9999).",
+  "requestFramePermissions": []
+}
