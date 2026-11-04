@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  udp-visualizer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: udp-visualizer
+    restart: unless-stopped
+    networks:
+      - proxy
+    labels:
+      # Enable Traefik
+      - "traefik.enable=true"
+      
+      # HTTP Router
+      - "traefik.http.routers.mophong.rule=Host(`mophong.zenadev.online`)"
+      - "traefik.http.routers.mophong.entrypoints=web"
+      
+      # HTTPS Router
+      - "traefik.http.routers.mophong-secure.rule=Host(`mophong.zenadev.online`)"
+      - "traefik.http.routers.mophong-secure.entrypoints=websecure"
+      - "traefik.http.routers.mophong-secure.tls=true"
+      - "traefik.http.routers.mophong-secure.tls.certresolver=letsencrypt"
+      
+      # Middleware - Redirect HTTP to HTTPS
+      # - "traefik.http.middlewares.mophong-redirect.redirectscheme.scheme=https"
+      # - "traefik.http.middlewares.mophong-redirect.redirectscheme.permanent=true"
+      # - "traefik.http.routers.mophong.middlewares=mophong-redirect"
+      
+      # Service
+      - "traefik.http.services.mophong.loadbalancer.server.port=80"
+
+networks:
+  proxy:
+    external: true
